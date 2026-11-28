@@ -17,3 +17,8 @@ verilator --binary --timing -Wall -Wno-fatal --top-module tb_reorder_buffer \
   --Mdir build/sim_rob rtl/scheduler/reorder_buffer.sv \
   verification/unit/tb_reorder_buffer.sv
 build/sim_rob/Vtb_reorder_buffer
+
+verilator --binary --timing -Wall -Wno-fatal --top-module tb_branch_checkpoint_manager \
+  --Mdir build/sim_branch rtl/common/mx64_pkg.sv rtl/rename/branch_checkpoint_manager.sv \
+  verification/unit/tb_branch_checkpoint_manager.sv
+build/sim_branch/Vtb_branch_checkpoint_manager
