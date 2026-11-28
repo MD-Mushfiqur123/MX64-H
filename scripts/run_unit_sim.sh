@@ -23,7 +23,7 @@ verilator --binary --timing -Wall -Wno-fatal --top-module tb_branch_checkpoint_m
   verification/unit/tb_branch_checkpoint_manager.sv
 build/sim_branch/Vtb_branch_checkpoint_manager
 
-verilator --binary --timing -Wall -Wno-fatal --top-module tb_rename_unit \\
-  --Mdir build/sim_rename rtl/rename/free_list.sv rtl/rename/rename_unit.sv \\
+verilator --binary --timing -Wall -Wno-fatal --top-module tb_rename_unit \
+  --Mdir build/sim_rename rtl/rename/free_list.sv rtl/rename/rename_unit.sv \
   verification/unit/tb_rename_unit.sv
 build/sim_rename/Vtb_rename_unit
