@@ -1,7 +1,7 @@
 PYTHON ?= python3
 OUT ?= build/mx64h-demo.elf
 
-.PHONY: check test example boot-image rtl-lint clean
+.PHONY: check test example boot-image rtl-lint rtl-sim clean
 check:
 	$(PYTHON) scripts/check_repo.py
 	$(PYTHON) scripts/check_rtl_sources.py
@@ -23,6 +23,9 @@ test:
 
 rtl-lint:
 	bash scripts/run_rtl_lint.sh
+
+rtl-sim:
+	bash scripts/run_unit_sim.sh
 
 example:
 	mkdir -p build
