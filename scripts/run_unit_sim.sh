@@ -3,7 +3,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 command -v verilator >/dev/null || { echo "ERROR: Verilator is required" >&2; exit 127; }
-mkdir -p build/sim_alu build/sim_prf
+mkdir -p build/sim_alu build/sim_prf build/sim_rename
 verilator --binary --timing -Wall -Wno-fatal --top-module tb_integer_alu \
   --Mdir build/sim_alu rtl/common/mx64_pkg.sv rtl/execution/integer_alu.sv \
   verification/unit/tb_integer_alu.sv
@@ -22,3 +22,8 @@ verilator --binary --timing -Wall -Wno-fatal --top-module tb_branch_checkpoint_m
   --Mdir build/sim_branch rtl/common/mx64_pkg.sv rtl/rename/branch_checkpoint_manager.sv \
   verification/unit/tb_branch_checkpoint_manager.sv
 build/sim_branch/Vtb_branch_checkpoint_manager
+
+verilator --binary --timing -Wall -Wno-fatal --top-module tb_rename_unit \\
+  --Mdir build/sim_rename rtl/rename/free_list.sv rtl/rename/rename_unit.sv \\
+  verification/unit/tb_rename_unit.sv
+build/sim_rename/Vtb_rename_unit
