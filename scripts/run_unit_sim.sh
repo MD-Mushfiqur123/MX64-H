@@ -27,3 +27,9 @@ verilator --binary --timing -Wall -Wno-fatal --top-module tb_rename_unit \
   --Mdir build/sim_rename rtl/rename/free_list.sv rtl/rename/rename_unit.sv \
   verification/unit/tb_rename_unit.sv
 build/sim_rename/Vtb_rename_unit
+
+mkdir -p build/sim_issue_queue
+verilator --binary --timing -Wall -Wno-fatal --top-module tb_issue_queue \
+  --Mdir build/sim_issue_queue rtl/common/mx64_pkg.sv rtl/scheduler/issue_queue.sv \
+  verification/unit/tb_issue_queue.sv
+build/sim_issue_queue/Vtb_issue_queue
