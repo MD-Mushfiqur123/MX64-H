@@ -99,7 +99,7 @@ module free_list #(
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n)
-      free_q <= {{ARCH_REGS{1'b0}}, {(PHYS_REGS-ARCH_REGS){1'b1}}};
+      free_q <= {{(PHYS_REGS-ARCH_REGS){1'b1}}, {ARCH_REGS{1'b0}}};
     else if (flush)
       // p0 is permanently reserved. Other initial architectural mappings may
       // legitimately become free after their replacement commits.
