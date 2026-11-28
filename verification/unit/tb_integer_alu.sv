@@ -37,8 +37,10 @@ module tb_integer_alu;
     check(ALU_SLTU, 64'hffff_ffff_ffff_ffff, 64'd1, 64'd0, "sltu");
     check(ALU_PASS, 64'h1234_5678_9abc_def0, 64'd0, 64'h1234_5678_9abc_def0, "pass");
     check(5'd31, 64'd1, 64'd2, 64'd0, "illegal-op-default");
-    if (signed_lt !== 1'b0 || unsigned_lt !== 1'b0)
-      $fatal(1, "comparison outputs inconsistent after final operands");
+    a=64'hffff_ffff_ffff_ffff; b=64'd1; #1;
+    if (signed_lt !== 1'b1 || unsigned_lt !== 1'b0)
+      $fatal(1, "signed/unsigned comparison flags are incorrect");
+    checks++;
     $display("PASS tb_integer_alu: %0d directed checks", checks);
     $finish;
   end
