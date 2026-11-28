@@ -12,3 +12,8 @@ verilator --binary --timing -Wall -Wno-fatal --top-module tb_physical_regfile \
   --Mdir build/sim_prf rtl/rename/physical_regfile.sv \
   verification/unit/tb_physical_regfile.sv
 build/sim_prf/Vtb_physical_regfile
+
+verilator --binary --timing -Wall -Wno-fatal --top-module tb_reorder_buffer \
+  --Mdir build/sim_rob rtl/scheduler/reorder_buffer.sv \
+  verification/unit/tb_reorder_buffer.sv
+build/sim_rob/Vtb_reorder_buffer
